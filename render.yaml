@@ -27,10 +27,10 @@ services:
         value: "The Style Collective"
 
       - key: CORS_ALLOWED_ORIGINS
-        value: https://prernaingale501-bit.github.io
+        value: https://prernaingale501-bit.github.io,https://www.saraworldcart.com
 
       - key: FRONTEND_WEBSITE_URL
-        value: https://prernaingale501-bit.github.io/the-style-collective/
+        value: https://www.saraworldcart.com
 
       - key: LOG_CHANNEL
         value: stderr

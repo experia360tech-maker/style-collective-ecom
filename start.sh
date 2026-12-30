@@ -13,5 +13,15 @@ fi
 test -r "${MYSQL_ATTR_SSL_CA:?Missing CA bundle}"
 export APP_URL="${APP_URL:-${RENDER_EXTERNAL_URL:?Missing public URL}}"
 
+# Existing Render services can retain the original GitHub Pages environment.
+case ",${CORS_ALLOWED_ORIGINS:-}," in
+    *,https://www.saraworldcart.com,*) ;;
+    *) export CORS_ALLOWED_ORIGINS="${CORS_ALLOWED_ORIGINS:-https://prernaingale501-bit.github.io},https://www.saraworldcart.com" ;;
+esac
+case "${FRONTEND_WEBSITE_URL:-}" in
+    ""|https://prernaingale501-bit.github.io/the-style-collective|https://prernaingale501-bit.github.io/the-style-collective/)
+        export FRONTEND_WEBSITE_URL=https://www.saraworldcart.com ;;
+esac
+
 php artisan migrate --force --no-interaction
 exec apache2-foreground
