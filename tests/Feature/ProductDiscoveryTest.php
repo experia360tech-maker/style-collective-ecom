@@ -36,6 +36,22 @@ class ProductDiscoveryTest extends TestCase
         return Product::create($attributes + ['category_id' => $this->product->category_id, 'vendor_id' => $this->seller->id, 'name' => $name, 'price' => 60, 'stock' => 2, 'status' => 'active']);
     }
 
+    public function test_product_detail_accepts_visible_ids_and_prefers_exact_slugs(): void
+    {
+        $url = '/api/v1/products/'.$this->product->id;
+        $this->getJson($url)->assertOk()->assertJsonPath('data.slug', $this->product->slug);
+        $numericSlug = $this->product((string) $this->product->id);
+        $this->getJson($url)->assertOk()->assertJsonPath('data.id', $numericSlug->id);
+    }
+
+    public function test_product_detail_returns_404_for_unavailable_ids(): void
+    {
+        $this->product->update(['is_active' => false]);
+        $this->getJson('/api/v1/products/'.$this->product->id)->assertNotFound();
+        $this->getJson('/api/v1/products/999999')->assertNotFound();
+        $this->getJson('/api/v1/products/missing')->assertNotFound();
+    }
+
     public function test_history_is_private_ordered_and_clearable(): void
     {
         $url = '/api/v1/recently-viewed';

@@ -155,7 +155,7 @@ The last column lists controller actions and request fields from form requests w
 | `POST /api/v1/orders/{order}/cancel` | customer | OrderController@cancel · reason |
 | `GET /api/v1/orders/{order}/invoice` | customer | InvoiceController@show |
 | `GET /api/v1/products` | public | ProductController@index |
-| `GET /api/v1/products/{slug}` | public | ProductController@show |
+| `GET /api/v1/products/{slug}` | public | ProductController@show · visible slug first, numeric ID fallback |
 | `GET /api/v1/products/{slug}/reviews` | public | ReviewController@forProduct · rating, sort |
 | `PUT /api/v1/profile` | account | ProfileController@update · first_name, last_name, date_of_birth, gender |
 | `PUT /api/v1/profile/password` | account | ProfileController@changePassword · current_password, password |

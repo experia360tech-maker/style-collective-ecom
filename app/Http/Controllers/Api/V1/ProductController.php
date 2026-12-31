@@ -68,10 +68,14 @@ class ProductController extends Controller
 
     public function show(string $slug)
     {
-        $product = Product::visible()
-            ->with(['category', 'vendor.vendorProfile'])
-            ->where('slug', $slug)
-            ->firstOrFail();
+        $catalog = Product::visible()->with(['category', 'vendor.vendorProfile']);
+        $product = (clone $catalog)->where('slug', $slug)->first();
+
+        if (! $product && (string) (int) $slug === $slug && (int) $slug > 0) {
+            $product = $catalog->find($slug);
+        }
+
+        abort_unless($product, 404, 'Product not found.');
 
         if ($product->variant_group !== null) {
             $product->setRelation('variants', Product::visible()->where('vendor_id', $product->vendor_id)->where('variant_group', $product->variant_group)->orderBy('id')->get());

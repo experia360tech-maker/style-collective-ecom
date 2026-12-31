@@ -101,7 +101,7 @@ async function loadProductPhoto(img, url) {
 
 ## Website walkthrough
 
-1. Browse GET /products with search, category slug, vendor_id, min_price, max_price, min_rating and sort. Sort examples include price_asc, price_desc, name and rating. GET /products/{slug} includes visible siblings when grouped. Change the displayed price, images, stock and product ID on option selection.
+1. Browse GET /products with search, category slug, vendor_id, min_price, max_price, min_rating and sort. Sort examples include price_asc, price_desc, name and rating. Use the product slug for links. Product detail also accepts a numeric ID if no visible slug matches. GET /products/{slug} includes visible siblings when grouped. Change the displayed price, images, stock and product ID on option selection.
 2. Load /wishlist/ids for heart icons. POST /wishlist/{product}/move-to-cart returns a cart. After login POST /cart/merge once with guest items and show top-level warnings for skipped or reduced quantities. Replace local cart state with the returned data.
 3. Add a saved address. PATCH /addresses/{address}/default sets the default. Preview checkout again whenever address, cart or coupon changes.
 4. Disable submit during placement. On a timeout check order history before retrying. After success clear the cart cache and navigate to /account/orders/{id}.
